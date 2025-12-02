@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de Mots de Passe Sécurisés</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-shield-alt"></i> Générateur de Mots de Passe</h1>
+      <p>Créez des mots de passe sécurisés et complexes</p>
+    </header>
+
+    <main>
+      <div class="password-section">
+        <div class="password-display">
+          <input type="text" id="passwordOutput" readonly placeholder="Votre mot de passe apparaîtra ici">
+          <button id="copyBtn" class="copy-btn" title="Copier le mot de passe">
+            <i class="fas fa-copy"></i>
+          </button>
+        </div>
+        
+        <div class="strength-meter">
+          <div class="strength-bar">
+            <div id="strengthFill" class="strength-fill"></div>
+          </div>
+          <span id="strengthText" class="strength-text">Force du mot de passe</span>
+        </div>
+      </div>
+
+      <div class="options-section">
+        <div class="length-section">
+          <label for="lengthSlider">Longueur du mot de passe: <span id="lengthValue">12</span></label>
+          <input type="range" id="lengthSlider" min="4" max="50" value="12" class="slider">
+        </div>
+
+        <div class="checkboxes">
+          <div class="checkbox-group">
+            <input type="checkbox" id="uppercase" checked>
+            <label for="uppercase">
+              <i class="fas fa-font"></i>
+              Majuscules (A-Z)
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="lowercase" checked>
+            <label for="lowercase">
+              <i class="fas fa-font"></i>
+              Minuscules (a-z)
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="numbers" checked>
+            <label for="numbers">
+              <i class="fas fa-hashtag"></i>
+              Chiffres (0-9)
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="symbols" checked>
+            <label for="symbols">
+              <i class="fas fa-at"></i>
+              Symboles (!@#$%^&*)
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="excludeSimilar">
+            <label for="excludeSimilar">
+              <i class="fas fa-eye-slash"></i>
+              Exclure caractères similaires (0,O,l,1)
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="excludeAmbiguous">
+            <label for="excludeAmbiguous">
+              <i class="fas fa-question-circle"></i>
+              Exclure caractères ambigus ({}[]()/\'"~,;.<>)
+            </label>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="generate-btn">
+          <i class="fas fa-sync-alt"></i>
+          Générer un mot de passe
+        </button>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <h3><i class="fas fa-lightbulb"></i> Conseils de sécurité</h3>
+          <ul>
+            <li>Utilisez des mots de passe d'au moins 12 caractères</li>
+            <li>Mélangez majuscules, minuscules, chiffres et symboles</li>
+            <li>Évitez les informations personnelles</li>
+            <li>Utilisez un mot de passe unique pour chaque compte</li>
+            <li>Considérez l'utilisation d'un gestionnaire de mots de passe</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-history"></i> Historique</h3>
+          <div id="passwordHistory" class="password-history">
+            <p class="no-history">Aucun mot de passe généré récemment</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Générateur de Mots de Passe Sécurisés. Tous droits réservés pour l'auditeur Younes Hsiny.</p>
+    </footer>
+  </div>
+
+  <div id="notification" class="notification">
+    <i class="fas fa-check-circle"></i>
+    <span>Mot de passe copié dans le presse-papiers!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
